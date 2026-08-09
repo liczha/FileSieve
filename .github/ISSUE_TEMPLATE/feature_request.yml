@@ -1,0 +1,29 @@
+name: Feature request · 功能建议
+description: Suggest something FileSieve should do. / 建议 FileSieve 增加某个能力。
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do / 你想解决什么问题
+      description: |
+        Describe the situation, not the solution. "I have 40k photos and cannot tell which
+        exports are redundant" is more useful than "add a treemap".
+
+        请描述你的处境而不是你想要的方案。
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you have in mind / 你设想的方案
+      description: Optional. If you already have a design in mind, describe it here.
+
+  - type: checkboxes
+    id: checked
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked [the roadmap](https://github.com/liczha/FileSieve/blob/main/docs/roadmap.md) and this is not already planned. / 我已确认路线图中还没有这一项。
+          required: true

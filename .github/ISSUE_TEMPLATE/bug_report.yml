@@ -1,0 +1,60 @@
+name: Bug report · 缺陷报告
+description: Something behaved incorrectly. / 某个功能表现不正确。
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If a file was deleted that should not have been, please say so in the title —
+        that is treated as a security-level bug and jumps the queue.
+
+        如果发生了不该发生的删除，请在标题中注明——这属于安全级缺陷，会被优先处理。
+
+  - type: input
+    id: version
+    attributes:
+      label: FileSieve version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - macOS (Apple Silicon)
+        - macOS (Intel)
+        - Windows
+        - Linux
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened / 发生了什么
+      description: What you expected, and what actually happened.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 复现步骤
+      description: |
+        Which dimensions were selected, what combination mode, roughly what was in the folder.
+        Please do not paste real paths you would rather not publish.
+      placeholder: |
+        1. Scanned a folder with ~2000 photos
+        2. Selected "visually similar images" with tolerance 8
+        3. …
+    validations:
+      required: true
+
+  - type: textarea
+    id: log
+    attributes:
+      label: Operation log / 操作日志
+      description: Relevant lines from `operations.jsonl`, if the issue involves deletion.
+      render: json
