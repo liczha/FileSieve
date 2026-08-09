@@ -15,7 +15,8 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "tauri": "tauri",
-    "icon": "node scripts/generate-icon.mjs 1024 && tauri icon assets/icon.png"
+    "icon": "node scripts/generate-icon.mjs 1024 && tauri icon assets/icon.png",
+    "set-version": "node scripts/set-version.mjs"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.1.1",

@@ -96,6 +96,32 @@ bug**. Say so in the title and include the relevant lines from
 > 如果发生了不该发生的删除，这属于**安全级缺陷**，请在标题中注明，
 > 并附上 `operations.jsonl` 中的相关行。
 
+## Releasing (maintainers)
+
+The version lives in three files that must agree — `package.json`,
+`src-tauri/Cargo.toml` and `src-tauri/tauri.conf.json`. One script sets all
+three:
+
+```bash
+npm run set-version 0.2.0
+npm install --package-lock-only
+# write the release notes into CHANGELOG.md
+git commit -am "Release v0.2.0"
+git tag v0.2.0 && git push origin main --tags
+```
+
+Pushing the tag triggers [`.github/workflows/release.yml`](.github/workflows/release.yml),
+which builds macOS (Apple Silicon and Intel), Windows and Linux installers in
+parallel and attaches them to a **draft** release. Review the assets, then
+publish it by hand — a release is the one thing that should not happen
+automatically.
+
+> **发版（维护者）**：版本号分布在 `package.json`、`src-tauri/Cargo.toml`、
+> `src-tauri/tauri.conf.json` 三个文件里，必须保持一致，用上面的脚本一次性设置。
+> 推送 tag 会触发 release workflow，并行构建 macOS（Apple 芯片 / Intel）、
+> Windows、Linux 的安装包，并挂到一个**草稿** Release 上。
+> 检查产物后手动发布——发版是唯一不应该自动发生的事。
+
 ## Code of conduct
 
 By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
