@@ -63,14 +63,17 @@ FileSieve 让你自己决定"相同"是什么意思，可以多个维度组合�
 
 从 [最新 Release](https://github.com/liczha/FileSieve/releases/latest) 下载对应平台的安装包：
 
-| 平台 | 文件 |
-| --- | --- |
-| macOS（Apple 芯片） | `FileSieve_*_aarch64.dmg` |
-| macOS（Intel） | `FileSieve_*_x64.dmg` |
-| Windows | `FileSieve_*_x64-setup.exe` |
-| Linux（Debian/Ubuntu） | `file-sieve_*_amd64.deb` |
-| Linux（Fedora/RHEL） | `file-sieve-*.x86_64.rpm` |
-| Linux（通用） | `file-sieve_*_amd64.AppImage` |
+| 平台 | 文件 | 体积 |
+| --- | --- | --- |
+| macOS（Apple 芯片） | `FileSieve_0.1.0_aarch64.dmg` | 2.4 MB |
+| macOS（Intel） | `FileSieve_0.1.0_x64.dmg` | 2.6 MB |
+| Windows | `FileSieve_0.1.0_x64-setup.exe` | 1.8 MB |
+| Linux（Debian/Ubuntu） | `FileSieve_0.1.0_amd64.deb` | 2.9 MB |
+| Linux（Fedora/RHEL） | `FileSieve-0.1.0-1.x86_64.rpm` | 2.9 MB |
+| Linux（通用） | `FileSieve_0.1.0_amd64.AppImage` | 80 MB |
+
+AppImage 体积大是因为它自带了一份 WebKit 运行时。
+如果你的发行版能用 `.deb` 或 `.rpm`，优先用它们——那两个用的是系统自带的 WebKit。
 
 安装包**未做代码签名**，首次启动需要多一步：
 

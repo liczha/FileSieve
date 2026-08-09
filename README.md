@@ -68,14 +68,17 @@ flow as duplicates.
 Download the installer for your platform from the
 [latest release](https://github.com/liczha/FileSieve/releases/latest):
 
-| Platform | File |
-| --- | --- |
-| macOS (Apple Silicon) | `FileSieve_*_aarch64.dmg` |
-| macOS (Intel) | `FileSieve_*_x64.dmg` |
-| Windows | `FileSieve_*_x64-setup.exe` |
-| Linux (Debian/Ubuntu) | `file-sieve_*_amd64.deb` |
-| Linux (Fedora/RHEL) | `file-sieve-*.x86_64.rpm` |
-| Linux (any) | `file-sieve_*_amd64.AppImage` |
+| Platform | File | Size |
+| --- | --- | --- |
+| macOS (Apple Silicon) | `FileSieve_0.1.0_aarch64.dmg` | 2.4 MB |
+| macOS (Intel) | `FileSieve_0.1.0_x64.dmg` | 2.6 MB |
+| Windows | `FileSieve_0.1.0_x64-setup.exe` | 1.8 MB |
+| Linux (Debian/Ubuntu) | `FileSieve_0.1.0_amd64.deb` | 2.9 MB |
+| Linux (Fedora/RHEL) | `FileSieve-0.1.0-1.x86_64.rpm` | 2.9 MB |
+| Linux (any) | `FileSieve_0.1.0_amd64.AppImage` | 80 MB |
+
+The AppImage is large because it carries its own WebKit runtime. Prefer the
+`.deb` or `.rpm` if your distribution takes one — they use the system WebKit.
 
 Releases are **not code-signed**, so the first launch needs one extra step:
 
