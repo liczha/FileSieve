@@ -65,20 +65,30 @@ FileSieve 让你自己决定"相同"是什么意思，可以多个维度组合�
 
 | 平台 | 文件 | 体积 |
 | --- | --- | --- |
-| macOS（Apple 芯片） | `FileSieve_0.1.0_aarch64.dmg` | 2.4 MB |
-| macOS（Intel） | `FileSieve_0.1.0_x64.dmg` | 2.6 MB |
-| Windows | `FileSieve_0.1.0_x64-setup.exe` | 1.8 MB |
-| Linux（Debian/Ubuntu） | `FileSieve_0.1.0_amd64.deb` | 2.9 MB |
-| Linux（Fedora/RHEL） | `FileSieve-0.1.0-1.x86_64.rpm` | 2.9 MB |
-| Linux（通用） | `FileSieve_0.1.0_amd64.AppImage` | 80 MB |
+| macOS（Apple 芯片） | `FileSieve_0.1.1_aarch64.dmg` | 2.4 MB |
+| macOS（Intel） | `FileSieve_0.1.1_x64.dmg` | 2.6 MB |
+| Windows | `FileSieve_0.1.1_x64-setup.exe` | 1.8 MB |
+| Linux（Debian/Ubuntu） | `FileSieve_0.1.1_amd64.deb` | 2.9 MB |
+| Linux（Fedora/RHEL） | `FileSieve-0.1.1-1.x86_64.rpm` | 2.9 MB |
+| Linux（通用） | `FileSieve_0.1.1_amd64.AppImage` | 80 MB |
 
 AppImage 体积大是因为它自带了一份 WebKit 运行时。
 如果你的发行版能用 `.deb` 或 `.rpm`，优先用它们——那两个用的是系统自带的 WebKit。
 
-安装包**未做代码签名**，首次启动需要多一步：
+安装包做了 ad-hoc 签名，但**未做公证（notarization）**，首次启动会被 Gatekeeper 拦下：
 
-- **macOS** —— 右键点击应用 →「打开」，或执行 `xattr -cr /Applications/FileSieve.app`。
+- **macOS** —— 把应用拖进「应用程序」，然后执行：
+
+  ```bash
+  xattr -cr /Applications/FileSieve.app
+  ```
+
+  或者先尝试打开一次，再到「系统设置 → 隐私与安全性」点「仍要打开」。
+  注意：macOS 15 起，右键「打开」已经不能绕过 Gatekeeper 了。
+
 - **Windows** —— SmartScreen 提示时选择「更多信息」→「仍要运行」。
+
+公证需要付费的 Apple Developer 账号，见 [路线图](docs/roadmap.md)。
 
 ## 从源码构建
 

@@ -6,6 +6,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.1] — 2026-08-09
+
+### Fixed
+
+- **macOS builds reported as "damaged" and refusing to open.** The bundle shipped with only the linker's executable-level ad-hoc signature and no bundle seal, so `codesign --verify` failed with "code has no resources but signature indicates they must be present" and Gatekeeper rejected the app outright. Release builds are now ad-hoc signed at the bundle level, which turns this into an ordinary unsigned-app prompt that can be dismissed.
+- Install instructions said to right-click → *Open* on macOS. That has not bypassed Gatekeeper since macOS 15; the documented path is now `xattr -cr` or *System Settings → Privacy & Security → Open Anyway*.
+- The download table listed bundle names guessed from the crate name (`file-sieve_*`). Tauri names them after `productName`, so they are `FileSieve_*`.
+
 ## [0.1.0] — 2026-08-09
 
 First release.
@@ -27,5 +35,6 @@ First release.
 - English and 简体中文 interfaces, auto-detected and switchable at runtime.
 - Installers for macOS (dmg), Windows (NSIS) and Linux (deb, rpm, AppImage), built in CI.
 
-[Unreleased]: https://github.com/liczha/FileSieve/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/liczha/FileSieve/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/liczha/FileSieve/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/liczha/FileSieve/releases/tag/v0.1.0

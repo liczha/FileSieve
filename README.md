@@ -70,20 +70,33 @@ Download the installer for your platform from the
 
 | Platform | File | Size |
 | --- | --- | --- |
-| macOS (Apple Silicon) | `FileSieve_0.1.0_aarch64.dmg` | 2.4 MB |
-| macOS (Intel) | `FileSieve_0.1.0_x64.dmg` | 2.6 MB |
-| Windows | `FileSieve_0.1.0_x64-setup.exe` | 1.8 MB |
-| Linux (Debian/Ubuntu) | `FileSieve_0.1.0_amd64.deb` | 2.9 MB |
-| Linux (Fedora/RHEL) | `FileSieve-0.1.0-1.x86_64.rpm` | 2.9 MB |
-| Linux (any) | `FileSieve_0.1.0_amd64.AppImage` | 80 MB |
+| macOS (Apple Silicon) | `FileSieve_0.1.1_aarch64.dmg` | 2.4 MB |
+| macOS (Intel) | `FileSieve_0.1.1_x64.dmg` | 2.6 MB |
+| Windows | `FileSieve_0.1.1_x64-setup.exe` | 1.8 MB |
+| Linux (Debian/Ubuntu) | `FileSieve_0.1.1_amd64.deb` | 2.9 MB |
+| Linux (Fedora/RHEL) | `FileSieve-0.1.1-1.x86_64.rpm` | 2.9 MB |
+| Linux (any) | `FileSieve_0.1.1_amd64.AppImage` | 80 MB |
 
 The AppImage is large because it carries its own WebKit runtime. Prefer the
 `.deb` or `.rpm` if your distribution takes one — they use the system WebKit.
 
-Releases are **not code-signed**, so the first launch needs one extra step:
+Releases are ad-hoc signed but **not notarized**, so Gatekeeper blocks the
+first launch:
 
-- **macOS** — right-click the app → *Open*, or run `xattr -cr /Applications/FileSieve.app`.
+- **macOS** — drag the app to Applications, then run:
+
+  ```bash
+  xattr -cr /Applications/FileSieve.app
+  ```
+
+  Or open it once, then go to *System Settings → Privacy & Security* and click
+  **Open Anyway**. On macOS 15 and later, right-click → *Open* no longer
+  bypasses Gatekeeper.
+
 - **Windows** — SmartScreen → *More info* → *Run anyway*.
+
+Notarization needs a paid Apple Developer account; see the
+[roadmap](docs/roadmap.md).
 
 ## Build from source
 

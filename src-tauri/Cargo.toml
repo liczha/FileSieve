@@ -1,6 +1,6 @@
 [package]
 name = "filesieve"
-version = "0.1.0"
+version = "0.1.1"
 description = "Find duplicate files across multiple dimensions and reclaim disk space, safely."
 authors = ["FileSieve contributors"]
 license = "MIT"
