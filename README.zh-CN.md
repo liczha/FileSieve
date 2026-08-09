@@ -14,6 +14,8 @@
 [![CI](https://github.com/liczha/FileSieve/actions/workflows/ci.yml/badge.svg)](https://github.com/liczha/FileSieve/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+<img src="assets/screenshot-zh.png" width="820" alt="FileSieve 的比对维度选择界面">
+
 </div>
 
 ---

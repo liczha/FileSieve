@@ -15,6 +15,8 @@ helps you remove the copies you do not need.
 [![CI](https://github.com/liczha/FileSieve/actions/workflows/ci.yml/badge.svg)](https://github.com/liczha/FileSieve/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+<img src="assets/screenshot-en.png" width="820" alt="The comparison dimensions FileSieve can group files by">
+
 </div>
 
 ---
