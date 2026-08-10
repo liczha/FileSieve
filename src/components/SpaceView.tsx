@@ -7,6 +7,7 @@ interface Props {
   hasScan: boolean;
   selected: Set<string>;
   onToggle: (path: string) => void;
+  onContextMenu: (e: React.MouseEvent, path: string, isFolder?: boolean) => void;
 }
 
 /** Proportional bar behind each row, so relative weight reads at a glance. */
@@ -15,7 +16,7 @@ function Bar({ value, max }: { value: number; max: number }) {
   return <span className="bar" style={{ width: `${pct}%` }} aria-hidden="true" />;
 }
 
-export function SpaceView({ report, hasScan, selected, onToggle }: Props) {
+export function SpaceView({ report, hasScan, selected, onToggle, onContextMenu }: Props) {
   const { t, locale } = useI18n();
 
   if (!hasScan || !report) {
@@ -34,7 +35,11 @@ export function SpaceView({ report, hasScan, selected, onToggle }: Props) {
         <div className="panel-title">{t("topFiles")}</div>
         <ul className="rank-list">
           {report.largestFiles.map((file) => (
-            <li key={file.path} className={selected.has(file.path) ? "picked" : ""}>
+            <li
+              key={file.path}
+              className={selected.has(file.path) ? "picked" : ""}
+              onContextMenu={(e) => onContextMenu(e, file.path)}
+            >
               <label>
                 <input
                   type="checkbox"
@@ -63,7 +68,10 @@ export function SpaceView({ report, hasScan, selected, onToggle }: Props) {
           <div className="panel-title">{t("topFolders")}</div>
           <ul className="rank-list compact">
             {report.folders.slice(0, 30).map((folder) => (
-              <li key={folder.path}>
+              <li
+                key={folder.path}
+                onContextMenu={(e) => onContextMenu(e, folder.path, true)}
+              >
                 <div className="row">
                   <Bar value={folder.size} max={maxFolder} />
                   <span className="file-main">

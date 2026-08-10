@@ -53,6 +53,13 @@ Largest files, largest folders and a breakdown by file type, each with a
 proportional bar. Select anything from the list and clean it up in the same
 flow as duplicates.
 
+### Checking a file before you delete it
+
+Right-click any file or folder in either view to **open its containing folder**
+in Finder / Explorer / your Linux file manager, with the item already selected —
+or to copy its full path. Deciding which of three identical-looking files to
+keep usually means looking at where it lives.
+
 ### Safety, because this app deletes things
 
 - **System trash by default.** Permanent deletion is opt-in and requires typing `DELETE`.
@@ -70,12 +77,12 @@ Download the installer for your platform from the
 
 | Platform | File | Size |
 | --- | --- | --- |
-| macOS (Apple Silicon) | `FileSieve_0.1.1_aarch64.dmg` | 2.4 MB |
-| macOS (Intel) | `FileSieve_0.1.1_x64.dmg` | 2.6 MB |
-| Windows | `FileSieve_0.1.1_x64-setup.exe` | 1.8 MB |
-| Linux (Debian/Ubuntu) | `FileSieve_0.1.1_amd64.deb` | 2.9 MB |
-| Linux (Fedora/RHEL) | `FileSieve-0.1.1-1.x86_64.rpm` | 2.9 MB |
-| Linux (any) | `FileSieve_0.1.1_amd64.AppImage` | 80 MB |
+| macOS (Apple Silicon) | `FileSieve_0.1.2_aarch64.dmg` | 2.4 MB |
+| macOS (Intel) | `FileSieve_0.1.2_x64.dmg` | 2.6 MB |
+| Windows | `FileSieve_0.1.2_x64-setup.exe` | 1.8 MB |
+| Linux (Debian/Ubuntu) | `FileSieve_0.1.2_amd64.deb` | 2.9 MB |
+| Linux (Fedora/RHEL) | `FileSieve-0.1.2-1.x86_64.rpm` | 2.9 MB |
+| Linux (any) | `FileSieve_0.1.2_amd64.AppImage` | 80 MB |
 
 The AppImage is large because it carries its own WebKit runtime. Prefer the
 `.deb` or `.rpm` if your distribution takes one — they use the system WebKit.

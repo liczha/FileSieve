@@ -40,6 +40,10 @@ export function restoreFiles(paths: string[]): Promise<number> {
   return invoke("restore_files", { paths });
 }
 
+export function revealInFolder(path: string): Promise<void> {
+  return invoke("reveal_in_folder", { path });
+}
+
 export function logPath(): Promise<string | null> {
   return invoke("log_path");
 }

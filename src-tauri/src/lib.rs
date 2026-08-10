@@ -151,6 +151,18 @@ fn log_path(app: AppHandle) -> Option<String> {
         .map(|dir| dir.join("operations.jsonl").display().to_string())
 }
 
+/// Show a file in the OS file manager, opening its containing folder.
+///
+/// Calls the opener plugin's Rust API rather than exposing the plugin's own
+/// command to the UI, so the frontend still holds no permission that reaches
+/// the filesystem on its own.
+#[tauri::command]
+async fn reveal_in_folder(path: String) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || actions::reveal(std::path::Path::new(&path)))
+        .await
+        .map_err(|e| format!("reveal task failed: {e}"))?
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -164,6 +176,7 @@ pub fn run() {
             suggest_deletions,
             delete_files,
             restore_files,
+            reveal_in_folder,
             log_path,
         ])
         .run(tauri::generate_context!())

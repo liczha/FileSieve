@@ -98,8 +98,12 @@ export const zhCN: Strings = {
   restore: "从回收站恢复",
   restored: "已恢复 {count} 个文件。",
 
+  revealInFolder: "打开所在文件夹",
+  openFolder: "打开此文件夹",
+  copyPath: "复制完整路径",
+  pathCopied: "路径已复制到剪贴板。",
+
   error: "出错了",
   dismiss: "知道了",
-  revealInFolder: "在文件夹中显示",
   modified: "修改于",
 };

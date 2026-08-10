@@ -49,6 +49,12 @@ FileSieve 让你自己决定"相同"是什么意思，可以多个维度组合�
 最大的文件、最大的文件夹、按类型的体积分布，每一行都带占比条。
 列表里勾选的文件，走的是和查重完全一样的清理流程。
 
+### 删之前先看一眼
+
+在任一视图里**右键点击文件或文件夹**，可以直接**打开它所在的文件夹**
+（访达 / 资源管理器 / Linux 文件管理器，并自动选中该项），也可以复制完整路径。
+要判断三个长得一样的文件该留哪个，通常得看它在什么位置。
+
 ### 安全设计——因为这是个会删东西的工具
 
 - **默认移到系统回收站。** 永久删除需要主动切换，并且要手动输入 `DELETE` 才能确认。
@@ -65,12 +71,12 @@ FileSieve 让你自己决定"相同"是什么意思，可以多个维度组合�
 
 | 平台 | 文件 | 体积 |
 | --- | --- | --- |
-| macOS（Apple 芯片） | `FileSieve_0.1.1_aarch64.dmg` | 2.4 MB |
-| macOS（Intel） | `FileSieve_0.1.1_x64.dmg` | 2.6 MB |
-| Windows | `FileSieve_0.1.1_x64-setup.exe` | 1.8 MB |
-| Linux（Debian/Ubuntu） | `FileSieve_0.1.1_amd64.deb` | 2.9 MB |
-| Linux（Fedora/RHEL） | `FileSieve-0.1.1-1.x86_64.rpm` | 2.9 MB |
-| Linux（通用） | `FileSieve_0.1.1_amd64.AppImage` | 80 MB |
+| macOS（Apple 芯片） | `FileSieve_0.1.2_aarch64.dmg` | 2.4 MB |
+| macOS（Intel） | `FileSieve_0.1.2_x64.dmg` | 2.6 MB |
+| Windows | `FileSieve_0.1.2_x64-setup.exe` | 1.8 MB |
+| Linux（Debian/Ubuntu） | `FileSieve_0.1.2_amd64.deb` | 2.9 MB |
+| Linux（Fedora/RHEL） | `FileSieve-0.1.2-1.x86_64.rpm` | 2.9 MB |
+| Linux（通用） | `FileSieve_0.1.2_amd64.AppImage` | 80 MB |
 
 AppImage 体积大是因为它自带了一份 WebKit 运行时。
 如果你的发行版能用 `.deb` 或 `.rpm`，优先用它们——那两个用的是系统自带的 WebKit。

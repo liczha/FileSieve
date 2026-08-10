@@ -33,6 +33,12 @@ read, hash and delete happens in Rust behind a typed command.
 This is a deliberate blast-radius decision: a compromised npm dependency can
 render whatever it likes, but it cannot enumerate or delete files.
 
+"Open containing folder" follows the same rule. It could have been done by
+granting the UI `opener:allow-reveal-item-in-dir`, which would let any script in
+the page ask the OS to open any path. Instead the app calls
+`tauri_plugin_opener::reveal_item_in_dir` from its own Rust command, so the
+permission set is unchanged and the path still has to come from a scan result.
+
 ## Data flow
 
 ```

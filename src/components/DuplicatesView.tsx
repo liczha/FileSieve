@@ -56,6 +56,7 @@ interface Props {
   onToggle: (path: string) => void;
   onAutoSelect: (rule: KeepRule) => void;
   onClearSelection: () => void;
+  onContextMenu: (e: React.MouseEvent, path: string) => void;
 }
 
 export function DuplicatesView(props: Props) {
@@ -196,6 +197,7 @@ export function DuplicatesView(props: Props) {
                 group={group}
                 selected={props.selected}
                 onToggle={props.onToggle}
+                onContextMenu={props.onContextMenu}
               />
             ))}
           </div>
@@ -215,10 +217,12 @@ function GroupCard({
   group,
   selected,
   onToggle,
+  onContextMenu,
 }: {
   group: DuplicateGroup;
   selected: Set<string>;
   onToggle: (path: string) => void;
+  onContextMenu: (e: React.MouseEvent, path: string) => void;
 }) {
   const { t, locale } = useI18n();
   const reasons = group.reason.split(",") as Dimension[];
@@ -243,7 +247,11 @@ function GroupCard({
         {group.files.map((file) => {
           const isHardlink = group.hardlinked.includes(file.id);
           return (
-            <li key={file.path} className={selected.has(file.path) ? "picked" : ""}>
+            <li
+              key={file.path}
+              className={selected.has(file.path) ? "picked" : ""}
+              onContextMenu={(e) => onContextMenu(e, file.path)}
+            >
               <label>
                 <input
                   type="checkbox"

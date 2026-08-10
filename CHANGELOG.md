@@ -6,6 +6,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.2] — 2026-08-10
+
+### Added
+
+- **Right-click a file or folder in any result list to open its containing folder** in the system file manager, with the item selected. The menu also offers "Copy full path". Implemented against the opener plugin's Rust API rather than by granting the frontend the plugin's command, so the UI still holds no permission that reaches the filesystem on its own.
+- The webview's built-in context menu (Reload, Inspect) no longer appears anywhere in the app.
+
 ## [0.1.1] — 2026-08-09
 
 ### Fixed
@@ -35,6 +42,7 @@ First release.
 - English and 简体中文 interfaces, auto-detected and switchable at runtime.
 - Installers for macOS (dmg), Windows (NSIS) and Linux (deb, rpm, AppImage), built in CI.
 
-[Unreleased]: https://github.com/liczha/FileSieve/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/liczha/FileSieve/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/liczha/FileSieve/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/liczha/FileSieve/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/liczha/FileSieve/releases/tag/v0.1.0

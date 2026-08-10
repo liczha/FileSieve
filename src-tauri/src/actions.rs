@@ -184,6 +184,21 @@ pub fn delete(req: &DeleteRequest, log_dir: Option<&Path>) -> DeleteReport {
     report
 }
 
+/// Open the system file manager on the folder containing `path`, with the item
+/// itself selected.
+///
+/// The existence check is not redundant with the one inside the opener: results
+/// stay on screen after a deletion, so "open containing folder" on a file the
+/// user removed a moment ago is an ordinary thing to click. Catching it here
+/// produces a sentence the UI can show instead of a canonicalisation error from
+/// deep inside the plugin.
+pub fn reveal(path: &Path) -> Result<(), String> {
+    if !path.exists() {
+        return Err(format!("`{}` no longer exists", path.display()));
+    }
+    tauri_plugin_opener::reveal_item_in_dir(path).map_err(|e| e.to_string())
+}
+
 /// Restore trashed files back to their original locations.
 ///
 /// Only Windows and Linux expose an API for this. macOS has no public
@@ -305,6 +320,30 @@ mod tests {
         assert_eq!(report.succeeded, 1);
         assert_eq!(report.failed, 1);
         assert!(!good.exists());
+    }
+
+    /// Manual check -- it really does open a file manager window, so it is
+    /// never run automatically. Verify with:
+    ///
+    /// ```text
+    /// cargo test --manifest-path src-tauri/Cargo.toml -- --ignored reveal
+    /// ```
+    #[test]
+    #[ignore = "opens a file manager window"]
+    fn revealing_an_existing_file_succeeds() {
+        let dir = tempfile::tempdir().unwrap();
+        let file = dir.path().join("reveal-me.txt");
+        fs::write(&file, "hello").unwrap();
+        reveal(&file).unwrap();
+    }
+
+    #[test]
+    fn revealing_a_missing_path_fails_without_launching_anything() {
+        // The success path would pop open a file manager window, so only the
+        // guard is exercised here -- it is also the branch that can regress.
+        let dir = tempfile::tempdir().unwrap();
+        let err = reveal(&dir.path().join("gone.txt")).unwrap_err();
+        assert!(err.contains("no longer exists"), "got: {err}");
     }
 
     #[test]

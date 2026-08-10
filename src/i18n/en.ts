@@ -108,10 +108,15 @@ export const en = {
   restore: "Restore from trash",
   restored: "{count} files restored.",
 
+  // Context menu
+  revealInFolder: "Open containing folder",
+  openFolder: "Open this folder",
+  copyPath: "Copy full path",
+  pathCopied: "Path copied to the clipboard.",
+
   // Misc
   error: "Error",
   dismiss: "Dismiss",
-  revealInFolder: "Show in folder",
   modified: "modified",
 } as const;
 

@@ -3,6 +3,7 @@ import { openPath } from "@tauri-apps/plugin-opener";
 
 import * as api from "./api";
 import { ConfirmDialog } from "./components/ConfirmDialog";
+import { ContextMenu, type MenuTarget } from "./components/ContextMenu";
 import { DuplicatesView } from "./components/DuplicatesView";
 import { ScanPanel } from "./components/ScanPanel";
 import { SpaceView } from "./components/SpaceView";
@@ -61,6 +62,7 @@ export default function App() {
   const [dryRun, setDryRun] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [lastDelete, setLastDelete] = useState<DeleteReport | null>(null);
+  const [menuTarget, setMenuTarget] = useState<MenuTarget | null>(null);
 
   useEffect(() => {
     const unlisten = api.onProgress(setProgress);
@@ -183,13 +185,54 @@ export default function App() {
     if (count !== null) setNotice(t("restored", { count: formatCount(count, locale) }));
   }, [run, lastDelete, t, locale]);
 
+  const openContextMenu = useCallback(
+    (e: React.MouseEvent, path: string, isFolder?: boolean) => {
+      e.preventDefault();
+      setMenuTarget({ x: e.clientX, y: e.clientY, path, isFolder });
+    },
+    [],
+  );
+
+  const revealPath = useCallback(async (path: string) => {
+    try {
+      await api.revealInFolder(path);
+    } catch (err) {
+      setError(String(err));
+    }
+  }, []);
+
+  const copyPath = useCallback(
+    async (path: string) => {
+      try {
+        await navigator.clipboard.writeText(path);
+      } catch {
+        // Tauri's custom scheme is not always treated as a secure context, and
+        // the async Clipboard API is unavailable when it is not. The old
+        // selection-based route still works there.
+        const scratch = document.createElement("textarea");
+        scratch.value = path;
+        scratch.style.position = "fixed";
+        scratch.style.opacity = "0";
+        document.body.appendChild(scratch);
+        scratch.select();
+        document.execCommand("copy");
+        document.body.removeChild(scratch);
+      }
+      setNotice(t("pathCopied"));
+    },
+    [t],
+  );
+
   const openLog = useCallback(async () => {
     const path = lastDelete?.logPath ?? (await api.logPath());
     if (path) await openPath(path).catch((e) => setError(String(e)));
   }, [lastDelete]);
 
   return (
-    <div className="app">
+    // Suppress the webview's own menu everywhere: rows that want one call
+    // preventDefault and open ours, and the rest of the app should not offer
+    // "Reload" and "Inspect" in a shipped desktop application.
+    <div className="app" onContextMenu={(e) => e.preventDefault()}>
       <header className="topbar">
         <div className="brand">
           <Logo />
@@ -297,6 +340,7 @@ export default function App() {
             onToggle={toggle}
             onAutoSelect={autoSelect}
             onClearSelection={() => setSelected(new Set())}
+            onContextMenu={openContextMenu}
           />
         ) : (
           <SpaceView
@@ -304,6 +348,7 @@ export default function App() {
             hasScan={summary !== null}
             selected={selected}
             onToggle={toggle}
+            onContextMenu={openContextMenu}
           />
         )}
       </main>
@@ -345,6 +390,13 @@ export default function App() {
           </button>
         </footer>
       )}
+
+      <ContextMenu
+        target={menuTarget}
+        onClose={() => setMenuTarget(null)}
+        onReveal={revealPath}
+        onCopyPath={copyPath}
+      />
 
       <ConfirmDialog
         open={confirming}
